@@ -24,9 +24,9 @@ namespace WebProductos.Controllers
                 return View("Consulta", productos);
 
             }
-            catch (Exception ex)
+            catch (Exception e)
             {
-                TempData["error"] = ex.Message;
+                TempData["error"] = e.Message;
                 return View("Consulta", productos);
             }
 
