@@ -1,0 +1,45 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <script src="~/Scripts/bootstrap.js"></script>
+    <title>Agregar</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Nuevo Registro</h1>
+        @if (TempData["validaciones"] != null) 
+        {
+        <div class="alert alert-warning"> 
+            @Html.Raw(TempData["validaciones"])
+        </div>
+        }
+
+        <form action="/Producto/Agregar" method="post">
+            <label>Descripcion</label>
+            <input type="text" name="Descripcion" class="form-control" required/>
+            <br/>
+            <label>Precio</label>
+            <input type="text" name="Precio" class="form-control" required/>
+            <br/>
+            <label>Fecha</label>
+            <input type="date" name="FechaIngreso" class="form-control" required/>
+            <div>
+                <label>Esta disponible?</label>
+                <input type="radio" name="Disponible" value="true" required/>
+                <label>SI</label>
+                <input type="radio" name="Disponible" value="false"/>
+                <label>NO</label>
+            </div>
+            <button type="submit" class="btn btn-dark">Registrar</button>
+        </form>
+    </div>
+</body>
+</html>

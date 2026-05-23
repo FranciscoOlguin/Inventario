@@ -1,0 +1,64 @@
+﻿@using WebProductos.Models
+@model List<E_Producto>
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Consulta</title>
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <script src="~/Scripts/bootstrap.js"></script>
+</head>
+<body>
+    <div class="container">  
+        <h1>Inventario</h1>
+        <a href="/Producto/Agregar" class="btn btn-dark mb-3">Agregar</a>
+        <div>
+            @if (TempData["mensaje"] != null)
+            {
+                <div class="alert alert-success">@TempData["mensaje"]</div>
+            }
+            @if (TempData["error"] != null)
+            {
+                <div class="alert alert-danger">Ocurrio un error @TempData["error"]</div>
+            }
+        </div>
+
+        <table class="table table-success table-bordered table-hover">
+            <thead>
+                <tr>
+                    <td>ID</td>
+                    <td>Descripcion</td>
+                    <td>Precio</td>
+                    <td>Fecha Ingreso</td>
+                    <td>Fecha Caducidad</td>
+                    <td>¿Esta disponible?</td>
+                    <td>Acciones</td>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (E_Producto producto in Model)
+                {
+                    <tr>
+                        <td>@producto.idProducto</td>
+                        <td>@producto.Descripcion</td>
+                        <td>@producto.Precio</td>
+                        <td>@producto.FechaIngreso.ToString("dd/MM/yyyy")</td>
+                        <td>@producto.FechaCaducidad.ToString("dd/MM/yyyy")</td>
+                        <td>@Html.Raw(producto.DisponibleHtml)</td>
+                        <td>
+                            <a href="/Producto/Editar?idProducto=@producto.idProducto" class="btn btn-info">Editar</a>
+                            <a href="/Producto/Eliminar?idProducto=@producto.idProducto" class="btn btn-danger">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
